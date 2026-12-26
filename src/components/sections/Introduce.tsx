@@ -6,7 +6,7 @@ import { TypeAnimation } from "react-type-animation";
 import { Button } from "@/components/ui/button";
 import { AnimatedBackground } from "@/components/animations";
 import { socialLinks } from "@/data";
-import RiveAvatar from "@/components/common/RiveAvatar";
+import AnimatedAvatar from "@/components/common/AnimatedAvatar";
 
 export default function Introduce() {
   const scrollToAbout = () => {
@@ -57,7 +57,7 @@ export default function Introduce() {
             <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg">
               <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-full blur-2xl sm:blur-3xl animate-pulse-glow" />
               <div className="relative">
-                <RiveAvatar />
+                <AnimatedAvatar />
               </div>
             </div>
           </motion.div>
