@@ -2,12 +2,18 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { SkillCanvas } from "@/components/animations";
+import dynamic from "next/dynamic";
 import { skillCategories } from "@/data/skill";
+
+const SkillCanvas = dynamic(
+  () => import("@/components/animations/SkillCanvas"),
+  { ssr: false }
+);
 
 export default function Skill() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isCanvasActive = useInView(ref, { margin: "200px" });
 
   return (
     <section
@@ -16,10 +22,9 @@ export default function Skill() {
       ref={ref}
     >
       {/* Background Elements */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-96 sm:h-96 lg:w-[600px] lg:h-[600px] bg-gradient-to-r from-pink-500/5 to-blue-500/5 rounded-full blur-3xl" />
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-blue-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-purple-500/10 rounded-full blur-3xl" />
       </div>
 
       <div className="container-responsive">
@@ -55,8 +60,8 @@ export default function Skill() {
         >
           <div className="relative w-full h-[600px] md:h-[700px] lg:h-[800px] rounded-3xl overflow-hidden">
             {/* Glass Container */}
-            <div className="absolute inset-0 bg-gradient-to-br from-card/40 via-card/20 to-card/40 backdrop-blur-xl border border-border/50 rounded-3xl shadow-2xl">
-              <SkillCanvas />
+            <div className="absolute inset-0 bg-gradient-to-br from-card/40 via-card/20 to-card/40 border border-border/50 rounded-3xl shadow-2xl">
+              {isInView && <SkillCanvas active={isCanvasActive} />}
             </div>
 
             {/* Corner Decorations */}

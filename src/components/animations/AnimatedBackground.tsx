@@ -2,65 +2,47 @@
 
 import { motion } from "framer-motion";
 
+const PARTICLES = [
+  { left: "12%", top: "22%", duration: 4.2, delay: 0 },
+  { left: "28%", top: "68%", duration: 4.8, delay: 0.6 },
+  { left: "48%", top: "32%", duration: 3.9, delay: 1.1 },
+  { left: "66%", top: "74%", duration: 4.5, delay: 0.3 },
+  { left: "82%", top: "28%", duration: 4.1, delay: 1.5 },
+  { left: "90%", top: "62%", duration: 4.7, delay: 0.9 },
+];
+
 export default function AnimatedBackground() {
   return (
-    <div className="absolute inset-0 overflow-hidden">
-      {/* Gradient Background */}
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {/* Static radial glows instead of continuously animated blur-3xl orbs */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/5" />
-
-      {/* Animated Orbs */}
-      <motion.div
-        className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-primary/20 to-purple-500/20 blur-3xl"
-        animate={{
-          x: [0, 30, 0, -30, 0],
-          y: [0, -30, 0, 30, 0]
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
+      <div
+        className="absolute w-96 h-96 rounded-full opacity-60"
         style={{
-          top: "10%",
-          left: "10%"
+          top: "8%",
+          left: "8%",
+          background:
+            "radial-gradient(circle, rgba(168,85,247,0.18) 0%, rgba(168,85,247,0) 70%)",
         }}
       />
-
-      <motion.div
-        className="absolute w-80 h-80 rounded-full bg-gradient-to-r from-pink-500/20 to-primary/20 blur-3xl"
-        animate={{
-          x: [0, -20, 0, 20, 0],
-          y: [0, 20, 0, -20, 0]
-        }}
-        transition={{
-          duration: 25,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
+      <div
+        className="absolute w-80 h-80 rounded-full opacity-60"
         style={{
           bottom: "10%",
-          right: "10%"
+          right: "10%",
+          background:
+            "radial-gradient(circle, rgba(236,72,153,0.16) 0%, rgba(236,72,153,0) 70%)",
         }}
       />
 
-      {/* Floating Particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {/* Lightweight deterministic particles */}
+      {PARTICLES.map((p, i) => (
         <motion.div
           key={i}
-          className="absolute w-2 h-2 bg-primary/30 rounded-full"
-          animate={{
-            y: [0, -100, 0],
-            opacity: [0, 1, 0]
-          }}
-          transition={{
-            duration: 3 + Math.random() * 2,
-            repeat: Infinity,
-            delay: Math.random() * 2
-          }}
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`
-          }}
+          className="absolute w-2 h-2 bg-primary/30 rounded-full will-change-transform"
+          animate={{ y: [0, -60, 0], opacity: [0, 0.9, 0] }}
+          transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: "easeInOut" }}
+          style={{ left: p.left, top: p.top }}
         />
       ))}
     </div>

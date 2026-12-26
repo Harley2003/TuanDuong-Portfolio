@@ -23,7 +23,7 @@ const calculatePositions = (count: number, radius: number) => {
   return positions;
 };
 
-const SkillCanvas = () => {
+const SkillCanvas = ({ active = true }: { active?: boolean }) => {
   const positions = useMemo(
     () => calculatePositions(allSkills.length, 4.5),
     []
@@ -36,13 +36,14 @@ const SkillCanvas = () => {
 
       {/* Canvas */}
       <Canvas
+        frameloop={active ? "always" : "never"}
         camera={{ position: [0, 0, 14], fov: 45 }}
         gl={{
           antialias: true,
           alpha: true,
           powerPreference: "high-performance"
         }}
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         className="rounded-3xl"
       >
         {/* Lighting Setup */}

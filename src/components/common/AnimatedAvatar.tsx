@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 
 export default function AnimatedAvatar() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(containerRef, { margin: "100px" });
   const [isHovered, setIsHovered] = useState(false);
   const [isClickWaving, setIsClickWaving] = useState(false);
   const clickTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -24,6 +26,7 @@ export default function AnimatedAvatar() {
 
   return (
     <div
+      ref={containerRef}
       className="relative aspect-square w-full max-w-[360px] sm:max-w-[400px] mx-auto overflow-hidden rounded-full cursor-pointer select-none"
       aria-label="Interactive animated avatar"
       onMouseEnter={() => setIsHovered(true)}
@@ -32,16 +35,18 @@ export default function AnimatedAvatar() {
     >
       {/* RootRig: bottom-center breathing & bounce */}
       <motion.div
-        className="absolute inset-0"
+        className="absolute inset-0 will-change-transform"
         style={{ transformOrigin: "50% 100%" }}
         animate={
-          isWaving
-            ? { y: [0, -6, -4, 0], scaleX: [1, 0.99, 0.995, 1], scaleY: [1, 1.022, 1.012, 1] }
-            : { y: [0, -3, 0], scaleX: [1, 0.993, 1], scaleY: [1, 1.018, 1] }
+          !isInView
+            ? { y: 0, scaleX: 1, scaleY: 1 }
+            : isWaving
+              ? { y: [0, -6, -4, 0], scaleX: [1, 0.99, 0.995, 1], scaleY: [1, 1.022, 1.012, 1] }
+              : { y: [0, -3, 0], scaleX: [1, 0.993, 1], scaleY: [1, 1.018, 1] }
         }
         transition={{
           duration: isWaving ? 1.2 : 4,
-          repeat: Infinity,
+          repeat: isInView ? Infinity : 0,
           ease: "easeInOut",
         }}
       >
@@ -56,16 +61,18 @@ export default function AnimatedAvatar() {
 
         {/* HeadPivot: neck pivot (190, 232) in 400x400 */}
         <motion.div
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 will-change-transform"
           style={{ transformOrigin: "47.5% 58%" }}
           animate={
-            isWaving
-              ? { rotate: [0, 5.5, 3.5, 0], y: [0, -1, 0] }
-              : { rotate: [0, 2.2, -2, 0], y: [0, -1.5, 0] }
+            !isInView
+              ? { rotate: 0, y: 0 }
+              : isWaving
+                ? { rotate: [0, 5.5, 3.5, 0], y: [0, -1, 0] }
+                : { rotate: [0, 2.2, -2, 0], y: [0, -1.5, 0] }
           }
           transition={{
             duration: isWaving ? 1.2 : 4,
-            repeat: Infinity,
+            repeat: isInView ? Infinity : 0,
             ease: "easeInOut",
           }}
         >
@@ -104,16 +111,18 @@ export default function AnimatedAvatar() {
 
         {/* HandPivot: wrist pivot (337, 280) in 400x400 */}
         <motion.div
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 will-change-transform"
           style={{ transformOrigin: "84.25% 70%" }}
           animate={
-            isWaving
-              ? { rotate: [0, 17, -13, 16, -11, 6, 0] }
-              : { rotate: [0, 3.5, -2.5, 0] }
+            !isInView
+              ? { rotate: 0 }
+              : isWaving
+                ? { rotate: [0, 17, -13, 16, -11, 6, 0] }
+                : { rotate: [0, 3.5, -2.5, 0] }
           }
           transition={{
             duration: isWaving ? 1.2 : 4,
-            repeat: Infinity,
+            repeat: isInView ? Infinity : 0,
             ease: "easeInOut",
           }}
         >
