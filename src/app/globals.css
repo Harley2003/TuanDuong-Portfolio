@@ -156,13 +156,9 @@
   }
 
   * {
-    border-color: hsl(var(--border));
+    border-color: var(--border);
     outline: 2px solid transparent;
     outline-offset: 2px;
-    transition: var(--transition-smooth),
-      box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-      opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-      transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   /* Enhanced theme transitions for root elements */
@@ -176,15 +172,15 @@
   }
 
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: var(--background);
+    color: var(--foreground);
     transition: var(--transition-theme);
     font-feature-settings: "rlig"1, "calt"1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Smooth transitions for interactive elements */
+  /* Smooth transitions scoped strictly to interactive controls */
   button,
   a,
   input,
@@ -193,39 +189,12 @@
   [role="button"],
   [role="tab"],
   [role="menuitem"] {
-    transition: var(--transition-fast),
-      box-shadow 0.2s cubic-bezier(0.23, 1, 0.32, 1),
-      transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  /* Theme-aware element transitions */
-  div,
-  section,
-  nav,
-  header,
-  footer,
-  main,
-  aside,
-  article,
-  [data-theme-aware] {
-    transition: var(--transition-theme),
-      box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  /* SVG and icon transitions */
-  svg,
-  img,
-  [data-icon] {
-    transition: fill 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-      stroke 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-      color 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-      opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-      transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   /* Enhanced focus states for accessibility */
   *:focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
     transition: outline-color 0.2s cubic-bezier(0.23, 1, 0.32, 1);
   }
@@ -254,57 +223,57 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--muted) / 0.3);
+  background: color-mix(in oklch, var(--muted) 30%, transparent);
   border-radius: 4px;
   transition: var(--transition-theme);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary) / 0.5);
+  background: color-mix(in oklch, var(--primary) 50%, transparent);
   border-radius: 4px;
-  border: 1px solid hsl(var(--background));
+  border: 1px solid var(--background);
   transition: var(--transition-fast);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.7);
+  background: color-mix(in oklch, var(--primary) 70%, transparent);
   transform: scale(1.1);
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: hsl(var(--primary) / 0.8);
+  background: color-mix(in oklch, var(--primary) 80%, transparent);
 }
 
 ::-webkit-scrollbar-corner {
-  background: hsl(var(--background));
+  background: var(--background);
 }
 
 /* Firefox scrollbar support */
 * {
   scrollbar-width: thin;
-  scrollbar-color: hsl(var(--primary) / 0.5) hsl(var(--muted) / 0.3);
+  scrollbar-color: color-mix(in oklch, var(--primary) 50%, transparent) color-mix(in oklch, var(--muted) 30%, transparent);
 }
 
 /* Enhanced Navigation Blur */
 .nav-blur {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: hsl(var(--background) / 0.95);
-  border-bottom: 1px solid hsl(var(--border) / 0.5);
-  box-shadow: 0 4px 16px hsl(var(--foreground) / 0.08);
+  background: color-mix(in oklch, var(--background) 95%, transparent);
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 50%, transparent);
+  box-shadow: 0 4px 16px color-mix(in oklch, var(--foreground) 8%, transparent);
 }
 
 .nav-blur-mobile {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: hsl(var(--background) / 0.98);
-  border-top: 1px solid hsl(var(--border) / 0.3);
-  box-shadow: 0 -4px 16px hsl(var(--foreground) / 0.08);
+  background: color-mix(in oklch, var(--background) 98%, transparent);
+  border-top: 1px solid color-mix(in oklch, var(--border) 30%, transparent);
+  box-shadow: 0 -4px 16px color-mix(in oklch, var(--foreground) 8%, transparent);
 }
 
 /* Enhanced Gradient Text - Fixed for TypeAnimation */
 .gradient-text-primary {
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, #8b5cf6 50%, #ec4899 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 50%, #ec4899 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -324,15 +293,15 @@ body {
 
 /* Professional Gradients */
 .gradient-primary {
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.8) 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, color-mix(in oklch, var(--primary) 80%, transparent) 100%);
 }
 
 .gradient-secondary {
-  background: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--accent)) 100%);
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 50%, hsl(var(--foreground)) 100%);
+  background: linear-gradient(135deg, var(--foreground) 0%, var(--primary) 50%, var(--foreground) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -340,7 +309,7 @@ body {
 
 .gradient-border {
   position: relative;
-  background: hsl(var(--card));
+  background: var(--card);
   border-radius: var(--radius-lg);
 }
 
@@ -349,7 +318,7 @@ body {
   position: absolute;
   inset: 0;
   padding: 1px;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.5), hsl(var(--accent) / 0.3));
+  background: linear-gradient(135deg, color-mix(in oklch, var(--primary) 50%, transparent), color-mix(in oklch, var(--accent) 30%, transparent));
   border-radius: inherit;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: xor;
@@ -358,45 +327,45 @@ body {
 
 /* Professional Glass Effects */
 .glass {
-  background: hsl(var(--card) / 0.7);
+  background: color-mix(in oklch, var(--card) 70%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid hsl(var(--border) / 0.3);
+  border: 1px solid color-mix(in oklch, var(--border) 30%, transparent);
 }
 
 .glass-strong {
-  background: hsl(var(--card) / 0.9);
+  background: color-mix(in oklch, var(--card) 90%, transparent);
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
-  border: 1px solid hsl(var(--border) / 0.5);
+  border: 1px solid color-mix(in oklch, var(--border) 50%, transparent);
 }
 
 /* Enhanced Glass for Navigation */
 .glass-nav {
-  background: hsl(var(--background) / 0.95);
+  background: color-mix(in oklch, var(--background) 95%, transparent);
   backdrop-filter: blur(20px) saturate(180%) brightness(1.1);
   -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.1);
-  border: 1px solid hsl(var(--border) / 0.5);
+  border: 1px solid color-mix(in oklch, var(--border) 50%, transparent);
   box-shadow:
-    0 4px 16px hsl(var(--foreground) / 0.08),
-    0 1px 0 hsl(var(--foreground) / 0.05) inset;
+    0 4px 16px color-mix(in oklch, var(--foreground) 8%, transparent),
+    0 1px 0 color-mix(in oklch, var(--foreground) 5%, transparent) inset;
 }
 
 /* Professional Shadows */
 .shadow-soft {
-  box-shadow: 0 2px 8px hsl(var(--foreground) / 0.04), 0 1px 3px hsl(var(--foreground) / 0.08);
+  box-shadow: 0 2px 8px color-mix(in oklch, var(--foreground) 4%, transparent), 0 1px 3px color-mix(in oklch, var(--foreground) 8%, transparent);
 }
 
 .shadow-medium {
-  box-shadow: 0 4px 16px hsl(var(--foreground) / 0.08), 0 2px 6px hsl(var(--foreground) / 0.12);
+  box-shadow: 0 4px 16px color-mix(in oklch, var(--foreground) 8%, transparent), 0 2px 6px color-mix(in oklch, var(--foreground) 12%, transparent);
 }
 
 .shadow-strong {
-  box-shadow: 0 8px 32px hsl(var(--foreground) / 0.12), 0 4px 12px hsl(var(--foreground) / 0.16);
+  box-shadow: 0 8px 32px color-mix(in oklch, var(--foreground) 12%, transparent), 0 4px 12px color-mix(in oklch, var(--foreground) 16%, transparent);
 }
 
 .shadow-glow {
-  box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 40px hsl(var(--primary) / 0.1);
+  box-shadow: 0 0 20px color-mix(in oklch, var(--primary) 30%, transparent), 0 0 40px color-mix(in oklch, var(--primary) 10%, transparent);
 }
 
 /* Professional Animations */
@@ -412,11 +381,11 @@ body {
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+    box-shadow: 0 0 20px color-mix(in oklch, var(--primary) 30%, transparent);
   }
 
   50% {
-    box-shadow: 0 0 30px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.2);
+    box-shadow: 0 0 30px color-mix(in oklch, var(--primary) 50%, transparent), 0 0 40px color-mix(in oklch, var(--primary) 20%, transparent);
   }
 }
 
@@ -450,7 +419,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.1), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--primary) 10%, transparent), transparent);
   animation: shimmer 2s infinite;
 }
 
@@ -462,7 +431,7 @@ body {
 }
 
 .focus-ring:focus-visible {
-  outline: 2px solid hsl(var(--ring));
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
@@ -475,9 +444,9 @@ select:focus-visible,
 [role="button"]:focus-visible,
 [role="tab"]:focus-visible,
 [role="menuitem"]:focus-visible {
-  outline: 2px solid hsl(var(--ring));
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px hsl(var(--ring) / 0.1);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--ring) 10%, transparent);
 }
 
 /* Professional Hover Effects with Theme Awareness */
@@ -489,8 +458,8 @@ select:focus-visible,
 .hover-lift:hover {
   transform: translateY(-4px) scale(1.01);
   box-shadow:
-    0 12px 40px hsl(var(--shadow-colored)),
-    0 4px 16px hsl(var(--shadow));
+    0 12px 40px var(--shadow-colored),
+    0 4px 16px var(--shadow);
 }
 
 .hover-glow {
@@ -501,9 +470,9 @@ select:focus-visible,
 .hover-glow:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 0 30px hsl(var(--primary) / 0.4),
-    0 0 60px hsl(var(--primary) / 0.2),
-    0 8px 32px hsl(var(--shadow));
+    0 0 30px color-mix(in oklch, var(--primary) 40%, transparent),
+    0 0 60px color-mix(in oklch, var(--primary) 20%, transparent),
+    0 8px 32px var(--shadow);
 }
 
 .hover-scale {
@@ -528,8 +497,8 @@ select:focus-visible,
 .interactive-card:hover {
   transform: translateY(-8px) scale(1.02);
   box-shadow:
-    0 20px 60px hsl(var(--shadow-colored)),
-    0 8px 32px hsl(var(--shadow));
+    0 20px 60px var(--shadow-colored),
+    0 8px 32px var(--shadow);
 }
 
 .interactive-card:active {
@@ -553,7 +522,7 @@ select:focus-visible,
   height: 100%;
   background: linear-gradient(90deg,
       transparent,
-      hsl(var(--primary-foreground) / 0.1),
+      color-mix(in oklch, var(--primary-foreground) 10%, transparent),
       transparent);
   transition: left 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -564,12 +533,12 @@ select:focus-visible,
 
 .btn-primary-hover:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 25px hsl(var(--primary) / 0.3);
+  box-shadow: 0 8px 25px color-mix(in oklch, var(--primary) 30%, transparent);
 }
 
 /* Professional Text Effects */
 .text-glow {
-  text-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  text-shadow: 0 0 10px color-mix(in oklch, var(--primary) 50%, transparent);
 }
 
 .text-balance {
@@ -757,7 +726,7 @@ select:focus-visible,
 @media (hover: hover) and (pointer: fine) {
   .touch-friendly:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px hsl(var(--shadow));
+    box-shadow: 0 4px 12px var(--shadow);
   }
 }
 
@@ -766,8 +735,8 @@ select:focus-visible,
   padding: 1rem;
   margin-bottom: 1rem;
   border-radius: 1rem;
-  background: hsl(var(--card) / 0.8);
-  border: 1px solid hsl(var(--border) / 0.5);
+  background: color-mix(in oklch, var(--card) 80%, transparent);
+  border: 1px solid color-mix(in oklch, var(--border) 50%, transparent);
   backdrop-filter: blur(10px);
   transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -851,9 +820,9 @@ select:focus-visible,
 
   .mobile-focus:focus,
   .mobile-focus:active {
-    outline: 2px solid hsl(var(--primary));
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
-    background: hsl(var(--primary) / 0.1);
+    background: color-mix(in oklch, var(--primary) 10%, transparent);
   }
 }
 
@@ -1050,7 +1019,7 @@ select:focus-visible,
   width: 0;
   height: 0;
   border-radius: 50%;
-  background: hsl(var(--primary) / 0.3);
+  background: color-mix(in oklch, var(--primary) 30%, transparent);
   transition: width 0.3s, height 0.3s, top 0.3s, left 0.3s;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -1063,13 +1032,13 @@ select:focus-visible,
 
 /* Text Selection Improvements */
 ::selection {
-  background: hsl(var(--primary) / 0.3);
-  color: hsl(var(--primary-foreground));
+  background: color-mix(in oklch, var(--primary) 30%, transparent);
+  color: var(--primary-foreground);
 }
 
 ::-moz-selection {
-  background: hsl(var(--primary) / 0.3);
-  color: hsl(var(--primary-foreground));
+  background: color-mix(in oklch, var(--primary) 30%, transparent);
+  color: var(--primary-foreground);
 }
 
 /* Smooth Scroll Behavior */
@@ -1091,17 +1060,17 @@ input, textarea, select {
   /* Prevents zoom on iOS */
   border-radius: 0.75rem;
   padding: 0.875rem 1rem;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
   transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 input:focus, textarea:focus, select:focus {
-  outline: 2px solid hsl(var(--ring));
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
-  border-color: hsl(var(--ring));
-  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 10%, transparent);
 }
 
 /* Mobile Keyboard Avoidance */
@@ -1134,17 +1103,17 @@ input:focus, textarea:focus, select:focus {
 .mobile-menu-backdrop {
   backdrop-filter: blur(20px) saturate(180%) brightness(0.8);
   -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(0.8);
-  background: hsl(var(--background) / 0.8);
+  background: color-mix(in oklch, var(--background) 80%, transparent);
 }
 
 .mobile-menu-panel {
-  background: hsl(var(--background) / 0.95);
+  background: color-mix(in oklch, var(--background) 95%, transparent);
   backdrop-filter: blur(40px) saturate(180%);
   -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border: 1px solid hsl(var(--border) / 0.5);
+  border: 1px solid color-mix(in oklch, var(--border) 50%, transparent);
   box-shadow:
-    0 20px 60px hsl(var(--shadow)),
-    0 8px 32px hsl(var(--shadow-colored));
+    0 20px 60px var(--shadow),
+    0 8px 32px var(--shadow-colored);
 }
 
 /* Card Hover States for Touch Devices */
@@ -1239,9 +1208,9 @@ input:focus, textarea:focus, select:focus {
   .glass,
   .glass-strong,
   .glass-nav {
-    background: hsl(var(--card)) !important;
+    background: var(--card) !important;
     backdrop-filter: none !important;
-    border: 2px solid hsl(var(--border)) !important;
+    border: 2px solid var(--border) !important;
   }
 }
 

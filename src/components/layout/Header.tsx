@@ -37,10 +37,13 @@ export default function Navigation() {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    let rafId = 0;
 
-      // Update active section based on scroll position
+    const updateOnScroll = () => {
+      rafId = 0;
+      const isScrolled = window.scrollY > 50;
+      setScrolled((prev) => (prev === isScrolled ? prev : isScrolled));
+
       const sections = navItems.map((item) => item.href.substring(1));
       const currentSection = sections.find((section) => {
         const element = document.getElementById(section);
@@ -52,7 +55,15 @@ export default function Navigation() {
       });
 
       if (currentSection) {
-        setActiveSection(currentSection);
+        setActiveSection((prev) =>
+          prev === currentSection ? prev : currentSection
+        );
+      }
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
       }
     };
 
@@ -62,10 +73,11 @@ export default function Navigation() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
     };

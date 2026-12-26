@@ -51,13 +51,11 @@ export default function About() {
                 <span>Career Objective</span>
               </div>
 
-              <li className="text-lg leading-relaxed">
-                {personalInfo.careerObjectives[0]}
-              </li>
-
-              <li className="text-lg leading-relaxed">
-                {personalInfo.careerObjectives[1]}
-              </li>
+              <ul className="list-disc pl-5 space-y-3 text-base sm:text-lg text-muted-foreground leading-relaxed">
+                {personalInfo.careerObjectives.map((obj) => (
+                  <li key={obj}>{obj}</li>
+                ))}
+              </ul>
             </div>
           </motion.div>
 

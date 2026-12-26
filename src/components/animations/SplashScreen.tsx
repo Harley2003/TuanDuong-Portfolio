@@ -18,7 +18,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
     const timer = setTimeout(() => {
       setIsVisible(false);
       onFinish();
-    }, 5000); // Adjust duration as needed
+    }, 1800);
 
     return () => clearTimeout(timer);
   }, [onFinish]);
@@ -49,8 +49,12 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
     <motion.div
       initial={{ opacity: 1 }}
       animate={{ opacity: 0 }}
-      transition={{ duration: 1, delay: 4 }}
-      className="splash-screen w-screen h-screen splash-gradient-web3 flex items-center justify-center relative overflow-hidden"
+      transition={{ duration: 0.5, delay: 1.3 }}
+      onClick={() => {
+        setIsVisible(false);
+        onFinish();
+      }}
+      className="splash-screen w-screen h-screen splash-gradient-web3 flex items-center justify-center relative overflow-hidden cursor-pointer"
     >
       <GridBackground />
       <div className="text-center z-10">

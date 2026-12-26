@@ -21,42 +21,17 @@ export default function Introduce() {
       {/* Enhanced Background */}
       <AnimatedBackground />
 
-      {/* Floating Elements - Reduced on mobile */}
-      <div className="absolute inset-0 pointer-events-none">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <motion.div
-            key={`floating-${i}`}
-            className="absolute w-1 h-1 sm:w-2 sm:h-2 bg-primary/20 rounded-full"
-            animate={{
-              y: [0, -20, 0],
-              opacity: [0, 1, 0],
-              scale: [0, 1, 0]
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2
-            }}
-            style={{
-              left: `${20 + Math.random() * 60}%`,
-              top: `${20 + Math.random() * 60}%`
-            }}
-          />
-        ))}
-      </div>
-
       <div className="relative z-10 container-responsive section-padding-responsive">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[calc(100vh-8rem)]">
           {/* Avatar Section */}
           <motion.div
             className="order-1 lg:order-1 flex justify-center"
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2, type: "spring" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-full blur-2xl sm:blur-3xl animate-pulse-glow" />
-              <div className="relative">
+            <div className="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[380px]">
+              <div className="relative rounded-full bg-gradient-to-b from-primary/10 via-purple-500/10 to-muted/70 dark:from-primary/15 dark:via-purple-500/15 dark:to-card/80 ring-1 ring-border/70 shadow-strong">
                 <AnimatedAvatar />
               </div>
             </div>
@@ -65,17 +40,12 @@ export default function Introduce() {
           {/* Content Section */}
           <motion.div
             className="order-2 lg:order-2 text-center lg:text-left space-y-6 sm:space-y-8"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
           >
             {/* Main Heading */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="space-y-3 sm:space-y-4"
-            >
+            <div className="space-y-3 sm:space-y-4">
               <h1 className="text-responsive-5xl sm:text-responsive-6xl font-bold leading-tight">
                 <span className="block text-foreground/90 mb-2">
                   Hi, I&apos;m
@@ -83,7 +53,7 @@ export default function Introduce() {
                 <span className="block bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
                   <TypeAnimation
                     sequence={[
-                      "Hareley",
+                      "Harley",
                       2000,
                       "a Full Stack Developer",
                       2000,
@@ -95,11 +65,10 @@ export default function Introduce() {
                     repeat={Infinity}
                     style={{
                       background:
-                        "linear-gradient(135deg, hsl(var(--primary)) 0%, #8b5cf6 50%, #ec4899 100%)",
+                        "linear-gradient(135deg, var(--primary) 0%, #8b5cf6 50%, #ec4899 100%)",
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      textShadow: "0 0 30px hsl(var(--primary) / 0.5)"
+                      WebkitTextFillColor: "transparent"
                     }}
                   />
                 </span>
@@ -113,15 +82,10 @@ export default function Introduce() {
                 and contribute to innovative projects that make a positive
                 impact.
               </p>
-            </motion.div>
+            </div>
 
             {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.2 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4"
-            >
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
               <Button
                 size="lg"
                 onClick={scrollToAbout}
@@ -149,37 +113,29 @@ export default function Introduce() {
                 <Download className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
                 Download CV
               </Button>
-            </motion.div>
+            </div>
 
             {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.4 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4"
-            >
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
               <span className="text-xs sm:text-sm text-muted-foreground font-medium">
                 Connect with me:
               </span>
               <div className="flex items-center gap-2 sm:gap-3">
-                {socialLinks.map((social, index) => (
-                  <motion.a
+                {socialLinks.map((social) => (
+                  <a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: 1.6 + index * 0.1 }}
-                    className="group relative p-2 sm:p-3 rounded-full glass hover:glass-strong border border-border/30 hover:border-primary/40 transition-all duration-300 focus-ring hover-lift touch-target"
+                    className="group relative p-2 sm:p-3 rounded-full glass hover:glass-strong border border-border/30 hover:border-primary/40 transition-colors duration-200 focus-ring hover-lift touch-target"
                     aria-label={social.label}
                   >
-                    <social.icon className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground group-hover:text-primary transition-colors duration-300" />
-                    <div className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  </motion.a>
+                    <social.icon className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground group-hover:text-primary transition-colors duration-200" />
+                    <div className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                  </a>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
