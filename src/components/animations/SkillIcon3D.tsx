@@ -27,16 +27,16 @@ export default function SkillIcon3D({ icon: IconComponent, position, color, name
       <div className="relative group">
         {/* Main Icon Container */}
         <div
-          className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center transition-all duration-500 ease-out cursor-pointer"
+          className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center transition-transform duration-300 ease-out cursor-pointer"
           style={{
-            background: hovered 
-              ? `linear-gradient(135deg, ${color}15, ${color}25)` 
-              : `linear-gradient(135deg, ${color}10, ${color}20)`,
-            backdropFilter: "blur(20px)",
-            border: `1px solid ${color}30`,
+            backgroundColor: "color-mix(in oklch, var(--card) 82%, transparent)",
+            backgroundImage: hovered 
+              ? `linear-gradient(135deg, ${color}18, ${color}30)` 
+              : `linear-gradient(135deg, ${color}12, ${color}22)`,
+            border: `1px solid ${color}35`,
             boxShadow: hovered
-              ? `0 20px 40px ${color}20, 0 0 0 1px ${color}40, inset 0 1px 0 rgba(255,255,255,0.1)`
-              : `0 8px 32px ${color}15, 0 0 0 1px ${color}20, inset 0 1px 0 rgba(255,255,255,0.05)`,
+              ? `0 16px 32px ${color}22, 0 0 0 1px ${color}40`
+              : `0 6px 20px ${color}15, 0 0 0 1px ${color}20`,
             transform: hovered ? "scale(1.1) translateY(-4px)" : "scale(1)",
           }}
         >
@@ -115,7 +115,7 @@ export default function SkillIcon3D({ icon: IconComponent, position, color, name
       onPointerOver={(e) => (e.stopPropagation(), setHovered(true))}
       onPointerOut={() => setHovered(false)}
     >
-      <Html center>
+      <Html center zIndexRange={[20, 0]}>
         {memoizedIcon}
       </Html>
     </group>

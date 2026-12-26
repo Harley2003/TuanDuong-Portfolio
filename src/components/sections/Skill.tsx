@@ -58,7 +58,7 @@ export default function Skill() {
           }}
           className="hidden lg:block relative mb-20"
         >
-          <div className="relative w-full h-[600px] md:h-[700px] lg:h-[800px] rounded-3xl overflow-hidden">
+          <div className="relative w-full h-[600px] md:h-[700px] lg:h-[800px] rounded-3xl overflow-hidden isolate z-0">
             {/* Glass Container */}
             <div className="absolute inset-0 bg-gradient-to-br from-card/40 via-card/20 to-card/40 border border-border/50 rounded-3xl shadow-2xl">
               {isInView && <SkillCanvas active={isCanvasActive} />}
