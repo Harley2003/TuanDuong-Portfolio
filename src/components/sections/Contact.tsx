@@ -2,8 +2,16 @@
 
 import type React from "react";
 import { useRef, useState } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
-import emailjs from "@emailjs/browser";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  CheckCircle,
+  AlertCircle,
+  MessageCircle,
+  ArrowUpRight,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,24 +19,45 @@ import { Textarea } from "@/components/ui/textarea";
 export default function Contact() {
   const formRef = useRef<HTMLFormElement | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("submitting");
+    setErrorMsg("");
+
+    const fd = new FormData(e.currentTarget);
+    const payload = {
+      name: String(fd.get("from_name") ?? ""),
+      email: String(fd.get("from_email") ?? ""),
+      subject: String(fd.get("subject") ?? ""),
+      message: String(fd.get("message") ?? ""),
+      website: String(fd.get("website") ?? ""),
+    };
 
     try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_TEMPLATE_ID!,
-        formRef.current!,
-        process.env.NEXT_PUBLIC_PUBLIC_KEY!
-      );
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setErrorMsg(
+          typeof data.error === "string"
+            ? data.error
+            : "Failed to send message. Please email or chat via Zalo."
+        );
+        setStatus("error");
+        return;
+      }
 
       formRef.current?.reset();
       setStatus("sent");
       setTimeout(() => setStatus("idle"), 4000);
-    } catch (error) {
-      console.error("Email send error:", error);
+    } catch {
+      setErrorMsg("Network error. Please email me or message via Zalo.");
       setStatus("error");
     }
   };
@@ -52,6 +81,26 @@ export default function Contact() {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Direct Contact Details */}
           <div className="lg:col-span-5 space-y-3">
+            <a
+              href="https://zalo.me/0363630653"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-primary/10 text-primary">
+                  <MessageCircle className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-mono text-muted-foreground">Zalo (Fastest)</p>
+                  <p className="text-sm font-medium text-foreground">
+                    0363630653
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+            </a>
+
             <a
               href="mailto:nguyenkimtuanduong@gmail.com"
               className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:border-foreground/25 transition-colors"
@@ -93,9 +142,19 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Contact Form */}
+          {/* Contact Form -> /api/contact -> Google Sheets */}
           <div className="lg:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-7">
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+              {/* Hidden honeypot field */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="sr-only"
+                aria-hidden="true"
+              />
+
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label
@@ -108,6 +167,7 @@ export default function Contact() {
                     id="name"
                     name="from_name"
                     placeholder="Your name"
+                    maxLength={100}
                     required
                   />
                 </div>
@@ -123,6 +183,7 @@ export default function Contact() {
                     name="from_email"
                     type="email"
                     placeholder="you@example.com"
+                    maxLength={200}
                     required
                   />
                 </div>
@@ -139,6 +200,7 @@ export default function Contact() {
                   id="subject"
                   name="subject"
                   placeholder="Project or role inquiry"
+                  maxLength={200}
                   required
                 />
               </div>
@@ -155,14 +217,15 @@ export default function Contact() {
                   name="message"
                   placeholder="Tell me about your team or project..."
                   rows={5}
+                  maxLength={3000}
                   required
                 />
               </div>
 
               {status === "error" && (
                 <p className="flex items-center gap-2 text-xs text-destructive">
-                  <AlertCircle className="h-4 w-4" />
-                  Failed to send message. Please email me directly instead.
+                  <AlertCircle className="h-4 w-4 flex-shrink-0" />
+                  {errorMsg || "Failed to send message. Please email or chat via Zalo."}
                 </p>
               )}
 
