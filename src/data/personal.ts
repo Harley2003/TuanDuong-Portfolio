@@ -2,24 +2,24 @@ import { ContactInfo, SEOData } from "@/types";
 
 export const contactInfo: ContactInfo = {
   email: "nguyenkimtuanduong@gmail.com",
-  phone: "+84 123 456 789", // Replace with actual phone number
-  location: "Ha Noi, Vietnam",
-  availability: "Available for full-time opportunities"
+  phone: "0363630653",
+  location: "Hanoi, Vietnam",
+  availability: "Open to Frontend & Full-Stack roles",
 };
 
 export const seoData: SEOData = {
-  title: "Harley - Full Stack Developer & Software Engineer",
-  description: "Passionate Full Stack Developer specializing in React, Node.js, TypeScript, and modern web technologies. Creating innovative and scalable web applications.",
+  title: "Harley — Frontend & Full-Stack Developer",
+  description:
+    "Frontend-focused Full-Stack Developer crafting crisp, accessible, and fast web interfaces with React, Next.js, TypeScript, and Tailwind CSS.",
   keywords: [
+    "frontend developer",
     "full stack developer",
-    "software engineer", 
+    "software engineer",
     "react",
     "nextjs",
     "typescript",
-    "javascript",
-    "nodejs",
+    "tailwindcss",
     "portfolio",
-    "web developer"
   ],
-  author: "Harley"
+  author: "Harley",
 };

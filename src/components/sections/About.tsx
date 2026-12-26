@@ -1,104 +1,122 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Calendar, MapPin, Briefcase, PersonStanding } from "lucide-react";
+import { MapPin, GraduationCap, Layers, Sparkles } from "lucide-react";
 import { experiences, personalInfo } from "@/data";
 
+const FOCUS_PILLARS = [
+  {
+    icon: Layers,
+    label: "UI Architecture",
+    detail: "Component systems, responsive layout & clean TypeScript.",
+  },
+  {
+    icon: Sparkles,
+    label: "UX Craft",
+    detail: "Accessibility, crisp typography & fast, smooth interactions.",
+  },
+];
+
 export default function About() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const orderedExperiences = [...experiences].reverse();
 
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8" ref={ref}>
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-            About Me
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            Dedicated Full Stack Developer eager to grow skills in software
-            engineering and build impactful applications.
+    <section
+      id="about"
+      className="py-16 sm:py-24 border-b border-border/70 bg-muted/20"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-2 mb-10">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary">
+            02 / Background
           </p>
-        </motion.div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+            About &amp; Experience
+          </h2>
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <div className="space-y-6">
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <PersonStanding className="h-5 w-5" />
-                <span>{personalInfo.gender}</span>
-              </div>
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <Calendar className="h-5 w-5" />
-                <span>{personalInfo.birthDate}</span>
-              </div>
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <MapPin className="h-5 w-5" />
-                <span>{personalInfo.location}</span>
-              </div>
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <Briefcase className="h-5 w-5" />
-                <span>Career Objective</span>
-              </div>
+        <div className="grid lg:grid-cols-12 gap-6 items-start">
+          {/* Left Bento Summary */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="rounded-xl border border-border bg-card p-6 space-y-5">
+              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                {personalInfo.careerObjectives[0]}
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {personalInfo.careerObjectives[1]}
+              </p>
 
-              <ul className="list-disc pl-5 space-y-3 text-base sm:text-lg text-muted-foreground leading-relaxed">
-                {personalInfo.careerObjectives.map((obj) => (
-                  <li key={obj}>{obj}</li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-6"
-          >
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={
-                  isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }
-                }
-                transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
-                className="flex gap-4 p-6 rounded-lg border border-border/50 bg-card/50 backdrop-blur-sm hover:bg-card/80 transition-all duration-300"
-              >
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <exp.icon className="h-6 w-6 text-primary" />
+              <div className="pt-4 border-t border-border/70 grid grid-cols-2 gap-3">
+                <div className="rounded-lg border border-border/70 bg-muted/40 p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground mb-1">
+                    <MapPin className="h-3.5 w-3.5" />
+                    Location
                   </div>
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <h3 className="font-semibold">{exp.title}</h3>
-                    <span className="text-sm text-primary font-medium">
-                      {exp.year}
-                    </span>
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    {exp.company}
+                  <p className="text-sm font-medium text-foreground">
+                    Hanoi, Vietnam
                   </p>
-                  <ul className="list-disc pl-5 text-sm">
-                    {exp.description.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
                 </div>
-              </motion.div>
+                <div className="rounded-lg border border-border/70 bg-muted/40 p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground mb-1">
+                    <GraduationCap className="h-3.5 w-3.5" />
+                    Education
+                  </div>
+                  <p className="text-sm font-medium text-foreground">
+                    FPT University
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {FOCUS_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.label}
+                  className="rounded-xl border border-border bg-card p-4 space-y-1.5"
+                >
+                  <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <pillar.icon className="h-4 w-4 text-primary" />
+                    {pillar.label}
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Experience Timeline Cards */}
+          <div className="lg:col-span-7 space-y-4">
+            {orderedExperiences.map((exp) => (
+              <div
+                key={exp.id}
+                className="rounded-xl border border-border bg-card p-6 hover:border-foreground/25 transition-colors"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-muted/50 text-primary">
+                      <exp.icon className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold tracking-tight text-foreground">
+                        {exp.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground">
+                        {exp.company}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="self-start sm:self-center rounded-md border border-border bg-muted/50 px-2.5 py-1 text-[11px] font-mono text-muted-foreground whitespace-nowrap">
+                    {exp.year}
+                  </span>
+                </div>
+
+                <ul className="space-y-1.5 text-sm text-muted-foreground list-disc pl-5 leading-relaxed">
+                  {exp.description.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,25 +1,20 @@
 "use client";
 
 import type React from "react";
-
-import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 export default function Contact() {
-  const ref = useRef(null);
   const formRef = useRef<HTMLFormElement | null>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    setStatus("submitting");
 
     try {
       await emailjs.sendForm(
@@ -29,93 +24,83 @@ export default function Contact() {
         process.env.NEXT_PUBLIC_PUBLIC_KEY!
       );
 
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      setTimeout(() => setIsSubmitted(false), 3000);
+      formRef.current?.reset();
+      setStatus("sent");
+      setTimeout(() => setStatus("idle"), 4000);
     } catch (error) {
       console.error("Email send error:", error);
-      setIsSubmitting(false);
+      setStatus("error");
     }
   };
 
   return (
-    <section
-      id="contact"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30"
-      ref={ref}
-    >
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+    <section id="contact" className="py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-2 mb-10">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary">
+            05 / Contact
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             Let&apos;s Work Together
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            I&apos;m always interested in new opportunities and exciting
-            projects. Let&apos;s discuss how we can bring your ideas to life.
+          <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
+            Open to frontend and full-stack roles, freelance collaborations, or
+            product discussions.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-8"
-          >
-            <div>
-              <h3 className="text-2xl font-semibold mb-6">Get in Touch</h3>
-              <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Mail className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Email</p>
-                    <p className="text-muted-foreground">
-                      nguyenkimtuanduong@gmail.com
-                    </p>
-                  </div>
-                </div>
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {/* Direct Contact Details */}
+          <div className="lg:col-span-5 space-y-3">
+            <a
+              href="mailto:nguyenkimtuanduong@gmail.com"
+              className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:border-foreground/25 transition-colors"
+            >
+              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-muted/50 text-primary">
+                <Mail className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-mono text-muted-foreground">Email</p>
+                <p className="text-sm font-medium text-foreground truncate">
+                  nguyenkimtuanduong@gmail.com
+                </p>
+              </div>
+            </a>
 
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Phone className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Phone</p>
-                    <p className="text-muted-foreground">0363630653</p>
-                  </div>
-                </div>
+            <a
+              href="tel:0363630653"
+              className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:border-foreground/25 transition-colors"
+            >
+              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-muted/50 text-primary">
+                <Phone className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-xs font-mono text-muted-foreground">Phone</p>
+                <p className="text-sm font-medium text-foreground">0363630653</p>
+              </div>
+            </a>
 
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <MapPin className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Location</p>
-                    <p className="text-muted-foreground">Ha Noi, Viet Nam</p>
-                  </div>
-                </div>
+            <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4">
+              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-border bg-muted/50 text-primary">
+                <MapPin className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-xs font-mono text-muted-foreground">Location</p>
+                <p className="text-sm font-medium text-foreground">
+                  Hanoi, Vietnam
+                </p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+          {/* Contact Form */}
+          <div className="lg:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-7">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-sm font-medium mb-2"
+                    className="block text-xs font-mono text-muted-foreground mb-1.5"
                   >
                     Name
                   </label>
@@ -129,7 +114,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium mb-2"
+                    className="block text-xs font-mono text-muted-foreground mb-1.5"
                   >
                     Email
                   </label>
@@ -137,7 +122,7 @@ export default function Contact() {
                     id="email"
                     name="from_email"
                     type="email"
-                    placeholder="your@email.com"
+                    placeholder="you@example.com"
                     required
                   />
                 </div>
@@ -146,14 +131,14 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="subject"
-                  className="block text-sm font-medium mb-2"
+                  className="block text-xs font-mono text-muted-foreground mb-1.5"
                 >
                   Subject
                 </label>
                 <Input
                   id="subject"
                   name="subject"
-                  placeholder="Project inquiry"
+                  placeholder="Project or role inquiry"
                   required
                 />
               </div>
@@ -161,51 +146,47 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium mb-2"
+                  className="block text-xs font-mono text-muted-foreground mb-1.5"
                 >
                   Message
                 </label>
                 <Textarea
                   id="message"
                   name="message"
-                  placeholder="Tell me about your project..."
-                  rows={6}
+                  placeholder="Tell me about your team or project..."
+                  rows={5}
                   required
                 />
               </div>
 
+              {status === "error" && (
+                <p className="flex items-center gap-2 text-xs text-destructive">
+                  <AlertCircle className="h-4 w-4" />
+                  Failed to send message. Please email me directly instead.
+                </p>
+              )}
+
               <Button
                 type="submit"
-                className="w-full group cursor-pointer"
-                disabled={isSubmitting || isSubmitted}
+                className="w-full h-11 rounded-lg font-medium cursor-pointer"
+                disabled={status === "submitting" || status === "sent"}
               >
-                {isSubmitted ? (
+                {status === "sent" ? (
                   <>
                     <CheckCircle className="mr-2 h-4 w-4" />
-                    Message Sent!
+                    Message Sent
                   </>
-                ) : isSubmitting ? (
-                  <>
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 1,
-                        repeat: Number.POSITIVE_INFINITY,
-                        ease: "linear"
-                      }}
-                      className="mr-2 h-4 w-4 border-2 border-current border-t-transparent rounded-full"
-                    />
-                    Sending...
-                  </>
+                ) : status === "submitting" ? (
+                  "Sending..."
                 ) : (
                   <>
                     Send Message
-                    <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    <Send className="ml-2 h-4 w-4" />
                   </>
                 )}
               </Button>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

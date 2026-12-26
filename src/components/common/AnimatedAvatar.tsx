@@ -27,7 +27,7 @@ export default function AnimatedAvatar() {
   return (
     <div
       ref={containerRef}
-      className="relative aspect-square w-full max-w-[360px] sm:max-w-[400px] mx-auto overflow-hidden rounded-full cursor-pointer select-none"
+      className="relative aspect-square w-full max-w-[360px] sm:max-w-[400px] mx-auto overflow-hidden rounded-xl cursor-pointer select-none"
       aria-label="Interactive animated avatar"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

@@ -1,126 +1,84 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import dynamic from "next/dynamic";
 import { skillCategories } from "@/data/skill";
 
-const SkillCanvas = dynamic(
-  () => import("@/components/animations/SkillCanvas"),
-  { ssr: false }
-);
+const DARK_ICON_HEX = new Set(["#000000", "#181717", "#17202C"]);
 
 export default function Skill() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const isCanvasActive = useInView(ref, { margin: "200px" });
-
   return (
     <section
       id="skills"
-      className="relative py-24 overflow-hidden no-overflow"
-      ref={ref}
+      className="py-16 sm:py-24 border-b border-border/70"
     >
-      {/* Background Elements */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-purple-500/10 rounded-full blur-3xl" />
-      </div>
-
-      <div className="container-responsive">
-        {/* Header Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground via-foreground/80 to-foreground bg-clip-text text-transparent">
-            My Skills
-          </h2>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Aspiring Full Stack Developer with a strong foundation in software
-            development and a passion for building functional, user-friendly
-            applications. Committed to writing clean, maintainable code and
-            creating secure, efficient, and engaging digital experiences.
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-2 mb-10">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary">
+            03 / Tech Stack
           </p>
-        </motion.div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+            Skills &amp; Tools
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl">
+            Core technologies I use day-to-day to build responsive frontends,
+            scalable APIs, and maintainable full-stack products.
+          </p>
+        </div>
 
-        {/* Desktop 3D Skills Canvas */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 50 }}
-          animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
-          transition={{
-            duration: 1,
-            delay: 0.4,
-            type: "spring",
-            stiffness: 100
-          }}
-          className="hidden lg:block relative mb-20"
-        >
-          <div className="relative w-full h-[600px] md:h-[700px] lg:h-[800px] rounded-3xl overflow-hidden isolate z-0">
-            {/* Glass Container */}
-            <div className="absolute inset-0 bg-gradient-to-br from-card/40 via-card/20 to-card/40 border border-border/50 rounded-3xl shadow-2xl">
-              {isInView && <SkillCanvas active={isCanvasActive} />}
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {skillCategories.map((category, idx) => {
+            const isFrontend = idx === 0;
+            return (
+              <div
+                key={category.title}
+                className={`rounded-xl border border-border bg-card p-5 sm:p-6 ${
+                  isFrontend ? "md:col-span-2 lg:col-span-2" : ""
+                }`}
+              >
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-border/70">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-base font-semibold tracking-tight text-foreground">
+                      {category.title}
+                    </h3>
+                    {isFrontend && (
+                      <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-mono text-primary">
+                        Primary Focus
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-xs font-mono text-muted-foreground">
+                    {category.skills.length}
+                  </span>
+                </div>
 
-            {/* Corner Decorations */}
-            <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-primary/30 rounded-tl-lg" />
-            <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-primary/30 rounded-tr-lg" />
-            <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-primary/30 rounded-bl-lg" />
-            <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-primary/30 rounded-br-lg" />
-          </div>
-        </motion.div>
-
-        {/* Mobile/Tablet Grid Layout */}
-        <div className="lg:hidden space-y-12">
-          {skillCategories.map((category, categoryIndex) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 0.6,
-                delay: 0.2 + categoryIndex * 0.1
-              }}
-              className="w-full"
-            >
-              <h3 className="text-2xl sm:text-3xl font-bold mb-6 text-center">
-                {category.title}
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                {category.skills.map((skill, skillIndex) => {
-                  const IconComponent = skill.icon;
-                  return (
-                    <motion.div
-                      key={skill.name}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{
-                        duration: 0.4,
-                        delay: 0.3 + categoryIndex * 0.1 + skillIndex * 0.05
-                      }}
-                      whileHover={{ scale: 1.05, y: -5 }}
-                      className="flex flex-col items-center p-4 bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-                    >
+                <div
+                  className={`grid gap-2.5 ${
+                    isFrontend
+                      ? "grid-cols-2 sm:grid-cols-4"
+                      : "grid-cols-2"
+                  }`}
+                >
+                  {category.skills.map((skill) => {
+                    const IconComponent = skill.icon;
+                    const useForeground = DARK_ICON_HEX.has(skill.color);
+                    return (
                       <div
-                        className="mb-3 p-3 rounded-lg"
-                        style={{ backgroundColor: `${skill.color}20` }}
+                        key={skill.name}
+                        className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-muted/35 px-3 py-2.5 hover:border-foreground/25 hover:bg-muted/70 transition-colors"
                       >
                         <IconComponent
-                          size={24}
-                          style={{ color: skill.color }}
+                          className={`h-4 w-4 flex-shrink-0 ${
+                            useForeground ? "text-foreground" : ""
+                          }`}
+                          style={useForeground ? undefined : { color: skill.color }}
                         />
+                        <span className="text-xs sm:text-sm font-medium text-foreground/90 truncate">
+                          {skill.name}
+                        </span>
                       </div>
-                      <p className="text-sm font-medium text-center text-foreground/90 leading-tight">
-                        {skill.name}
-                      </p>
-                    </motion.div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

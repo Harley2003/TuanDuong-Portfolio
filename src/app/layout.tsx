@@ -1,15 +1,21 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import {
-  ThemeProvider,
-  ThemeIndicator,
-  ThemeWrapper
-} from "@/components/theme";
+import { ThemeProvider, ThemeWrapper } from "@/components/theme";
 import Script from "next/script";
 
-const inter = Inter({ subsets: ["latin"] });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -17,37 +23,40 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Harley - Full Stack Developer & Software Engineer",
+  title: "Harley — Frontend & Full-Stack Developer",
   description:
-    "Passionate Full Stack Developer specializing in React, Node.js, TypeScript, and modern web technologies. Creating innovative and scalable web applications.",
+    "Frontend-focused Full-Stack Developer crafting crisp, accessible, and fast web interfaces with React, Next.js, TypeScript, and Tailwind CSS.",
   keywords: [
+    "frontend developer",
     "full stack developer",
     "software engineer",
     "react",
     "nextjs",
     "typescript",
-    "javascript",
-    "nodejs",
+    "tailwindcss",
     "portfolio",
-    "web developer"
   ],
   authors: [{ name: "Harley" }],
   openGraph: {
-    title: "Harley - Full Stack Developer & Software Engineer",
+    title: "Harley — Frontend & Full-Stack Developer",
     description:
-      "Passionate Full Stack Developer specializing in React, Node.js, TypeScript, and modern web technologies. Creating innovative and scalable web applications.",
-    type: "website"
-  }
+      "Frontend-focused Full-Stack Developer crafting crisp, accessible, and fast web interfaces with React, Next.js, TypeScript, and Tailwind CSS.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans antialiased bg-background text-foreground selection:bg-primary/15 selection:text-primary">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -76,7 +85,6 @@ export default function RootLayout({
               </>
             )}
           </ThemeWrapper>
-          <ThemeIndicator />
         </ThemeProvider>
       </body>
     </html>

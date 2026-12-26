@@ -1,51 +1,47 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
-import { Github, Linkedin } from "lucide-react";
-import { Logo } from "@/components/common"; // Import Logo component
+import { Github, Linkedin, Mail } from "lucide-react";
+import { Logo } from "@/components/common";
 
 export default function Footer() {
   return (
-    <motion.footer
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.5, duration: 0.5 }}
-      className="w-full bg-card text-card-foreground py-8 border-t border-border shadow-lg"
-    >
-      <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
-        <div className="flex items-center mb-4 md:mb-0">
-          {" "}
-          {/* Added a div to group logo and copyright */}
-          <Logo /> {/* Render Logo component */}
-          <p className="text-sm ml-2">
-            {" "}
-            {/* Added ml-2 for spacing */}
-            &copy; {new Date().getFullYear()} Harley - Full Stack Developer. All rights reserved.
+    <footer className="w-full border-t border-border bg-background py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="flex items-center gap-2.5">
+          <div className="w-6 h-6">
+            <Logo />
+          </div>
+          <p className="text-xs font-mono text-muted-foreground">
+            &copy; {new Date().getFullYear()} Harley · Built with Next.js &amp; Tailwind CSS
           </p>
         </div>
 
-        <div className="flex space-x-6">
+        <div className="flex items-center gap-4">
           <a
             href="https://github.com/Harley2003"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-card-foreground hover:text-primary transition-colors"
+            className="text-muted-foreground hover:text-foreground transition-colors"
             aria-label="GitHub"
           >
-            <Github size={24} />
+            <Github className="h-4 w-4" />
           </a>
           <a
             href="https://linkedin.com/in/tuanduong-dev"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-card-foreground hover:text-primary transition-colors"
+            className="text-muted-foreground hover:text-foreground transition-colors"
             aria-label="LinkedIn"
           >
-            <Linkedin size={24} />
+            <Linkedin className="h-4 w-4" />
+          </a>
+          <a
+            href="mailto:nguyenkimtuanduong@gmail.com"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Email"
+          >
+            <Mail className="h-4 w-4" />
           </a>
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 }
